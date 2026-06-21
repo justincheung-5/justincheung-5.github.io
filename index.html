@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Cheung | Psychology Researcher</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #fafaf8;
+      color: #2c2c2c;
+      line-height: 1.75;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      z-index: 100;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+    nav .logo {
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      color: #2c2c2c;
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: #555;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: #1a6b5a; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 760px;
+      margin: 80px auto 60px;
+      padding: 0 2rem;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: #e8f4f0;
+      color: #1a6b5a;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .hero h1 span { color: #1a6b5a; }
+    .hero .subtitle {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1rem;
+      color: #666;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+    .hero .links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero .links a {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #1a6b5a;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #155a4a; }
+    .btn-secondary {
+      border: 1px solid #ccc;
+      color: #444;
+      background: transparent;
+    }
+    .btn-secondary:hover { border-color: #1a6b5a; color: #1a6b5a; }
+
+    /* ── Divider ── */
+    .divider {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      border: none;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    /* ── Section ── */
+    section {
+      max-width: 760px;
+      margin: 60px auto;
+      padding: 0 2rem;
+    }
+    section h2 {
+      font-size: 1.1rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ── About ── */
+    .about p {
+      font-size: 1.05rem;
+      color: #3a3a3a;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ── Research Areas ── */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .area-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .area-card .icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .area-card h3 {
+      font-size: 0.92rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+      color: #1a1a1a;
+    }
+    .area-card p {
+      font-size: 0.83rem;
+      color: #777;
+      font-family: 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ── Blog / Insights ── */
+    .post {
+      border-left: 3px solid #1a6b5a;
+      padding: 0 0 0 1.4rem;
+      margin-bottom: 2.4rem;
+    }
+    .post .meta {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #aaa;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .post h3 {
+      font-size: 1.15rem;
+      color: #1a1a1a;
+      margin-bottom: 0.6rem;
+    }
+    .post p {
+      font-size: 0.97rem;
+      color: #555;
+    }
+    .post .read-more {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.83rem;
+      color: #1a6b5a;
+      text-decoration: none;
+    }
+    .post .read-more:hover { text-decoration: underline; }
+
+    /* ── Contact ── */
+    .contact p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+    .contact a {
+      color: #1a6b5a;
+      text-decoration: none;
+    }
+    .contact a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: #bbb;
+      border-top: 1px solid #e5e5e5;
+      margin-top: 60px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      nav ul { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="logo" href="#">Justin Cheung</a>
+    <ul>
+      ><a href="#about">About</a></li>
+      ><a href="#research">Research</a></li>
+      ><a href="#insights">Insights</a></li>
+      ><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="tag">Psychology · Research</div>
+    <h1>Hi, I'm <span>Justin Cheung</span>.</h1>
+    <p class="subtitle">
+      A psychology graduate and researcher based in Hong Kong, working at the intersection of clinical psychology, acceptance-based interventions, and gifted education.
+    </p>
+    <div class="links">
+      <a href="#insights" class="btn-primary">Read Research Insights</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>
+      I hold a degree in Psychology and am currently working as a research assistant in a university psychology department in Hong Kong. My work focuses on designing and evaluating psychological interventions — particularly group-based programmes grounded in <strong>Acceptance and Commitment Therapy (ACT)</strong> — for parents and families.
+    </p>
+    <p>
+      Alongside intervention research, I am involved in projects examining <strong>gifted education assessment</strong>, including comparisons of identification frameworks across different educational systems. I contribute to every stage of the research process — from data collection in schools and interview transcription to manuscript preparation and conference presentations.
+    </p>
+    <p>
+      I am passionate about making psychological science accessible and relevant to real-world settings, and I am particularly interested in how mindfulness- and acceptance-based approaches can support family well-being.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Research Areas -->
+  <section id="research">
+    <h2>Research Areas</h2>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="icon">🧘</div>
+        <h3>Acceptance & Commitment Therapy</h3>
+        <p>Group-based ACT interventions for parents; psychological flexibility and values-based action.</p>
+      </div>
+      <div class="area-card">
+        <div class="icon">🎓</div>
+        <h3>Gifted Education</h3>
+        <p>Assessment frameworks and identification practices; international comparisons in gifted programming.</p>
+      </div>
+      <div class="area-card">
+        <div class="icon">👨‍👩‍👧</div>
+        <h3>Family Well-being</h3>
+        <p>Parenting stress, parental self-efficacy, and the impact of mindfulness-based interventions on family dynamics.</p>
+      </div>
+      <div class="area-card">
+        <div class="icon">📊</div>
+        <h3>Research Methods</h3>
+        <p>Mixed-methods designs, qualitative interview analysis, fidelity assessment, and questionnaire development.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Research Insights Blog -->
+  <section id="insights">
+    <h2>Research Insights</h2>
+
+    <div class="post">
+      <div class="meta">June 2026 &nbsp;·&nbsp; ACT</div>
+      <h3>What Does "Psychological Flexibility" Actually Mean in Practice?</h3>
+      <p>
+        Psychological flexibility — the ability to stay in contact with the present moment and act in line with one's values even in the presence of difficult thoughts and feelings — is the core mechanism targeted by ACT. But what does this look like for a parent under stress? In our group intervention work, we find that parents often arrive focused on controlling or eliminating their anxiety. A key early shift is helping them relate to that anxiety differently — not as a problem to be solved, but as information to be noticed with openness.
+      </p>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+    <div class="post">
+      <div class="meta">April 2026 &nbsp;·&nbsp; Gifted Education</div>
+      <h3>Why Giftedness Is Harder to Define Than It Sounds</h3>
+      <p>
+        When schools screen for giftedness, the choice of assessment tools and cut-off criteria carries enormous consequences for which children receive support. Across different systems — from Hong Kong's HKAGE framework to IQ-based models used elsewhere — the definitions diverge substantially. A child identified as gifted under one framework may not qualify under another. Understanding these discrepancies matters for research, policy, and equity.
+      </p>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+    <div class="post">
+      <div class="meta">February 2026 &nbsp;·&nbsp; Methodology</div>
+      <h3>On Doing Qualitative Research Carefully: Notes from Interview Transcription</h3>
+      <p>
+        Transcribing research interviews is often treated as a mechanical task — something to be done quickly before the "real" analysis. In practice, the process of careful transcription is itself a form of close reading. You notice hesitations, self-corrections, and emotional shifts that no automated transcript will fully capture. These small details often turn out to be analytically significant.
+      </p>
+      <a class="read-more" href="#">Continue reading →</a>
+    </div>
+
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>I am always happy to connect with fellow researchers, students, or anyone interested in ACT, clinical psychology, or gifted education.</p>
+    <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+    <p>GitHub: <a href="https://github.com/justincheung-5" target="_blank">github.com/justincheung-5</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Justin Cheung · Built with GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
